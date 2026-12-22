@@ -42,6 +42,10 @@ import '../styles/global.css';
 					<input id="highlight-mode" type="checkbox" />
 					<span>Resaltar</span>
 				</label>
+				<label class="switch">
+					<input id="show-open-notes" type="checkbox" />
+					<span>Notas al aire</span>
+				</label>
 				<label class="range-control">
 					<span>Ancho traste</span>
 					<input id="fret-width" type="range" min="44" max="55" value="55" />
@@ -78,6 +82,7 @@ import '../styles/global.css';
 			const fretboard = document.querySelector<HTMLDivElement>('#fretboard')!;
 			const savedSelect = document.querySelector<HTMLSelectElement>('#saved-select')!;
 			const showNotes = document.querySelector<HTMLInputElement>('#show-notes')!;
+			const showOpenNotes = document.querySelector<HTMLInputElement>('#show-open-notes')!;
 			const notation = document.querySelector<HTMLInputElement>('#notation')!;
 			const highlightMode = document.querySelector<HTMLInputElement>('#highlight-mode')!;
 			const fretWidth = document.querySelector<HTMLInputElement>('#fret-width')!;
@@ -165,7 +170,16 @@ import '../styles/global.css';
 					}
 					const stringLabel = document.createElement('div');
 					stringLabel.className = 'string-label';
-					stringLabel.textContent = String(string);
+					if (showOpenNotes.checked) {
+						const openNote = document.createElement('span');
+						openNote.className = 'open-note';
+						openNote.textContent = noteName(rowIndex, 0);
+						stringLabel.append(openNote);
+					}
+					const stringNumber = document.createElement('span');
+					stringNumber.className = 'string-number';
+					stringNumber.textContent = String(string);
+					stringLabel.append(stringNumber);
 					row.append(stringLabel);
 					fretboard.append(row);
 				}
@@ -316,6 +330,7 @@ import '../styles/global.css';
 			});
 
 			showNotes.addEventListener('change', render);
+			showOpenNotes.addEventListener('change', render);
 			notation.addEventListener('change', render);
 			highlightMode.addEventListener('change', () => {});
 			fretWidth.addEventListener('input', render);
